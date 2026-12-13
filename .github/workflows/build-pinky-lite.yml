@@ -19,7 +19,7 @@ jobs:
           mkdir Payload
           ditto "$RUNNER_TEMP/build/Build/Products/Release-iphoneos/PinkyLite.app" Payload/PinkyLite.app
           executable=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' Payload/PinkyLite.app/Info.plist)
-          lipo -verify_arch arm64 "Payload/PinkyLite.app/$executable"
+          lipo "Payload/PinkyLite.app/$executable" -verify_arch arm64
           ditto -c -k --keepParent Payload PinkyLite.ipa
           unzip -tq PinkyLite.ipa
       - uses: actions/upload-artifact@v4
